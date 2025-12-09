@@ -1,0 +1,29 @@
+{
+  "domain": "freelinksite.org",
+  "siteName": "Free Phone",
+  "keyword": "Free Phone",
+  "ownerEmail": "swiftmaster4865@gmail.com",
+  "designStyle": "advanced",
+  "designDNA": {
+    "colors": {
+      "primary": "#059669",
+      "secondary": "#F59E0B",
+      "background": "#ECFDF5",
+      "text": "#064E3B",
+      "accent": "#DC2626"
+    },
+    "typography": {
+      "heading": "Gambetta",
+      "body": "Synonym",
+      "scale": 1.25
+    },
+    "shape": {
+      "buttonStyle": "pill",
+      "cardStyle": "elevated",
+      "borderRadius": 24
+    }
+  },
+  "environment": "staging",
+  "createdAt": "2025-12-09T12:53:28.830Z",
+  "version": "1.0.0"
+}

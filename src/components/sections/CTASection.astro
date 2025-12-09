@@ -1,0 +1,38 @@
+---
+/**
+ * CTA Section
+ * Call to action with apply buttons
+ */
+import { getDesignDNA, getKeyword, getDomain } from '../../lib/site-config';
+import { getContentVariations, getCTASectionVariations } from '../../lib/city-content-variations';
+
+const designDNA = getDesignDNA();
+const keyword = getKeyword();
+const domain = getDomain();
+const content = getContentVariations(domain);
+const ctaSection = getCTASectionVariations(domain, keyword);
+---
+
+<section class="text-white py-12 md:py-16" style={`background-color: ${designDNA.colors.primary};`}>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 md:mb-6">
+      {ctaSection.heading}
+    </h2>
+    <p class="text-base md:text-xl mb-6 md:mb-8 max-w-2xl mx-auto opacity-90 px-4">
+      {content.footerTagline}. {content.heroSubtext}
+    </p>
+    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center px-4 sm:px-0">
+      <a href="/apply" class="no-underline bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-bold py-4 px-8 rounded-lg text-lg transition duration-300">
+        {content.ctaButton}
+      </a>
+      <a href="/providers" class="no-underline bg-transparent border-2 border-white hover:bg-white text-white hover:text-gray-900 font-bold py-4 px-8 rounded-lg text-lg transition duration-300">
+        {ctaSection.secondaryButton}
+      </a>
+      <a href="/eligibility" class="no-underline bg-transparent border-2 border-white hover:bg-white text-white hover:text-gray-900 font-bold py-4 px-8 rounded-lg text-lg transition duration-300">
+        {ctaSection.tertiaryButton}
+      </a>
+    </div>
+  </div>
+</section>
+
+

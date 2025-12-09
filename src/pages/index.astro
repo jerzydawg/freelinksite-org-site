@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HeroSelector from '../components/HeroSelector.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import ProgramsSection from '../components/sections/ProgramsSection.astro';
+import FeaturesSection from '../components/sections/FeaturesSection.astro';
+import StatesSection from '../components/sections/StatesSection.astro';
+import CitiesSection from '../components/sections/CitiesSection.astro';
+import CTASection from '../components/sections/CTASection.astro';
+import { getSiteConfig, getDesignDNA, getSiteName, getKeyword, getDomain, getSiteURL } from '../lib/site-config';
+import { generateCSSVariables, getGoogleFontsURL } from '../lib/design-dna';
+import { getContentVariations } from '../lib/city-content-variations';
+import { getPageVariations } from '../lib/city-content-variations';
+
+export const prerender = false;
+
+// Get site configuration
+const siteConfig = getSiteConfig();
+const designDNA = getDesignDNA();
+const siteName = getSiteName();
+const keyword = getKeyword();
+const domain = getDomain();
+const siteURL = getSiteURL();
+
+// Get content variations for this domain
+const content = getContentVariations(domain);
+
+// Generate dynamic CSS and fonts
+const cssVariables = generateCSSVariables(designDNA);
+const fontsURL = getGoogleFontsURL(designDNA);
+
+// Get section order from Design DNA (for dynamic page assembly)
+// This allows different sites to have different section layouts
+const sectionOrder = designDNA.advancedLayout?.sectionOrder || ['howItWorks', 'features', 'programs', 'states', 'cities', 'cta'];
+
+// SEO Meta Tags - Dynamic from site config
+const title = `${keyword} | ${siteName} - Free Phone & Service Programs 2025`;
+const description = `Get your ${keyword.toLowerCase()} today. Check eligibility in 2 minutes. No cost, no hidden fees. ${siteName} helps you access free phone programs.`;
+const canonical = `${siteURL}/`;
+const pageVars = getPageVariations(domain);
+
+---
+
+<Layout title={title} description={description} canonical={canonical}>
+  <main class="min-h-screen">
+    <!-- Hero Section - Always first, dynamic based on design style -->
+    <HeroSelector />
+
+    <!-- Dynamic Section Ordering - Each site can have different section order -->
+    {sectionOrder.map((section) => {
+      if (section === 'howItWorks') return <HowItWorks />;
+      if (section === 'programs') return <ProgramsSection />;
+      if (section === 'features') return <FeaturesSection />;
+      if (section === 'states') return <StatesSection />;
+      if (section === 'cities') return <CitiesSection />;
+      if (section === 'cta') return <CTASection />;
+      return null;
+    })}
+  </main>
+</Layout>
